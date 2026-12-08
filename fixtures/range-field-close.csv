@@ -1,0 +1,3 @@
+kind,window,seq,from,to,shift,ticket,stage,sealed,evidence,note
+proof,W-FIELD-DAY-1,,1,5,day,,,true,,field 窗口完整收尾证明
+page,W-FIELD-DAY-1,3,,,day,T17,lift,,,补来的第三页

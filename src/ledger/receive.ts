@@ -9,6 +9,8 @@ import type { CsvEvent } from "../tabular/csv.js";
 import { Documents, syncDirectory } from "./documents.js";
 import { LIMITS, RequestError } from "./contracts.js";
 import type { ImportResult, IndexedRow, IntakeLimits, Manifest } from "./contracts.js";
+import { RangeLedger } from "../ranges/store.js";
+import { HandoverStore } from "../shift/handovers.js";
 
 async function append(file: FileHandle, content: Buffer | string): Promise<void> {
   const bytes = typeof content === "string" ? Buffer.from(content) : content;
@@ -93,17 +95,23 @@ class DocumentIntake {
 
 export class Ledger {
   readonly documents: Documents;
+  readonly ranges: RangeLedger;
+  readonly handovers: HandoverStore;
 
   constructor(
     readonly registry: Registry,
-    root: string,
+    readonly root: string,
     readonly limits: IntakeLimits = LIMITS,
   ) {
     this.documents = new Documents(root, registry.fingerprint, limits.catalogSize);
+    this.ranges = new RangeLedger(registry, root, limits);
+    this.handovers = new HandoverStore(root);
   }
 
   async initialize(): Promise<void> {
     await this.documents.open();
+    await this.ranges.initialize();
+    await this.handovers.open();
   }
 
   async ingest(sourceId: string, input: AsyncIterable<Uint8Array>): Promise<ImportResult> {

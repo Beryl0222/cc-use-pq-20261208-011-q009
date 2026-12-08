@@ -1,0 +1,4 @@
+kind,window,seq,from,to,shift,ticket,stage,sealed,evidence,note
+page,W-DESK-A17,1,,,day,T17,align,,E17-A,对位检查编号页
+page,W-DESK-A17,2,,,day,T17,weld,,E17-W,焊后复核编号页
+proof,W-DESK-A17,,1,2,day,T17,,true,,desk 窗口完整收尾且编号齐全

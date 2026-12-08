@@ -1,0 +1,5 @@
+kind,window,seq,from,to,shift,ticket,stage,sealed,evidence,note
+page,W-FIELD-DAY-1,1,,,day,T17,lift,,E17-L,甲构件吊装编号页
+page,W-FIELD-DAY-1,2,,,day,T17,observe,,E17-O,甲构件观察编号页
+page,W-FIELD-DAY-1,4,,,day,T28,lift,,,乙构件吊装编号页
+proof,W-FIELD-DAY-1,,1,5,day,,,false,,field 当日编号窗口尚未收尾
